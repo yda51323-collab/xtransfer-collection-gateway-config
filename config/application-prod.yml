@@ -1,0 +1,51 @@
+app:
+  name: collection-gateway
+  profile: prod
+  site_domain: xtransfer.com
+  callback_url: https://gw.xtransfer.com/collection/notify
+  cashier_url: https://pay.xtransfer.com/checkout
+  cors_origins:
+    - https://xtransfer.com
+    - https://www.xtransfer.com
+    - https://seller.xtransfer.com
+
+network:
+  allowed_pools:
+    - 203.0.113.0/24
+    - 198.51.100.0/24
+  egress_ip: 203.0.113.21
+  internal_gateway: https://gw-int.xt-collect.corp
+
+channels:
+  - code: ALIPAY_CN
+    endpoint: https://openapi.alipay-inner.corp/gateway.do
+    app_id: 2026003188745112
+    sign_mode: RSA2
+    enabled: true
+  - code: WECHAT_CN
+    mch_id: 1608842317
+    endpoint: https://api.mch.weixin-inner.corp/pay/unifiedorder
+    enabled: true
+  - code: LOCAL_TH
+    endpoint: https://th-gw.xt-collect.corp/v1/transfer
+    enabled: false
+
+datasource:
+  url: jdbc:mysql://db-collect.xt-collect.corp:3306/collection?useSSL=true
+  username: svc_collect
+  password: Ck8vR2pQ7mXn
+
+redis:
+  host: redis-collect.xt-collect.corp
+  port: 6379
+  auth: int_5b8e2f4c9a1d47e3b6c0f8a2d4e61c37
+
+sandbox:
+  account: sbx_xt_collect_01
+  api_key: int_9d4c1a7e3f82b605c1e9a0d7b2f48c53
+  secret: int_2f6a8c0e4b97d1a3e5c7f9b2d4a60e18
+
+ops_contact:
+  name: 张伟
+  mobile: 13856286288
+  email: zhangw***@163.com
